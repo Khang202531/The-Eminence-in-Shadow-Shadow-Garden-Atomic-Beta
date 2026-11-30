@@ -1,0 +1,126 @@
+# 08. 進捗・コマンド・コンフィグ＆技術仕様（Advancements, Commands & Config）
+
+🌐 **言語切替 / Language**: **🇯🇵 日本語 (現在)** ｜ **[🇺🇸 Read in English](08-Commands-Config-and-Advancements-EN.md)**
+
+[⬅ 前章：07. 全63種 クラフトレシピ一覧](07-Crafting-Recipes.md) ｜ [🏠 日本語 Wiki ホーム](Home.md)
+
+---
+
+## 1. 進捗（Advancements）一覧（ゲームプレイ19種 ＋ レシピ解放6種）
+
+### 1.1 メイン進捗ツリー（19種）
+
+```mermaid
+flowchart LR
+    Root["陰の実力者になりたくて！<br/>(root)"] --> OriginAwakened["陰の始まりを継ぐ者<br/>(origin_awakened)"]
+    Root --> Rescue["シャドウガーデン最初の仲間<br/>(possessed_rescue)"]
+    Rescue --> Rare["希少ナンバーズの救出<br/>(rare_member_rescued)"]
+    Rescue --> Sanctuary["聖域の攻略者<br/>(sanctuary_conquered)"]
+    Rescue --> Bounce["スーパースライム跳躍台<br/>(super_slime_bounce)"]
+    Rescue --> MemberSuit["漆黒スライムの見習い隊員<br/>(member_slime_suit)"]
+    MemberSuit --> Suit["魔力伝導率 99%<br/>(slime_suit)"]
+    Suit --> Parry["見切った……そこが隙だ<br/>(posture_break)"]
+    MemberSuit --> Eta["第七席の解析突破<br/>(eta_defeat)"]
+    Eta --> Gamma["ミツゴシの暴走を鎮めて<br/>(gamma_defeat)"]
+    Gamma --> Beta["精密魔導狙撃の打破<br/>(beta_defeat)"]
+    Beta --> Epsilon["蒼月の旋律を断ち切る<br/>(epsilon_defeat)"]
+    Epsilon --> Zeta["影猫の闇を見破る者<br/>(zeta_defeat)"]
+    Zeta --> Delta["狂乱の紅狼を制す力<br/>(delta_defeat)"]
+    Delta --> Alpha["七陰第一席を超えし者<br/>(alpha_defeat)"]
+    Alpha --> Complete["七陰全席制覇<br/>(seven_shadows_complete)"]
+    Complete --> Shadow["陰の頂き――さらなる深淵へ<br/>(shadow_defeat)"]
+    Shadow --> Atomic["I am Atomic.<br/>(i_am_atomic)"]
+```
+
+| 進捗ID | タイトル（日 / 英） | 達成条件 | フレーム種別 |
+| :--- | :--- | :--- | :---: |
+| `root` | **陰の実力者になりたくて！** / *The Eminence in Shadow* | スライム系装束を装着して陰の世界へ足を踏み入れる | Task |
+| `origin_awakened` | **陰の始まりを継ぐ者** / *A Shadow's New Path* | 開始キャラクター起源を選択し、専用スライム装束と代表武器を受け取る | Goal |
+| `possessed_rescue` | **シャドウガーデン最初の仲間** / *The First Member of Shadow Garden* | 悪魔憑きを右クリック長押し（5秒）または *Recovery Atomic* で治療して救出 | Goal |
+| `rare_member_rescued` | **希少ナンバーズの救出** / *A Legendary Number Joins the Ranks* | 悪魔憑き治療でオメガ・カイ・パイのいずれかを仲間に迎える | Challenge |
+| `sanctuary_conquered` | **聖域の攻略者** / *Conqueror of the Sanctuary* | 聖域大聖堂のネルソンまたはオリヴィエ複製体を撃破する | Challenge |
+| `super_slime_bounce` | **スーパースライム跳躍台** / *Super Slime Launchpad* | `スーパースライムブロック` で落下ダメージなしに大きく跳躍する | Task |
+| `member_slime_suit` | **漆黒スライムの見習い隊員** / *Operative in Dark Slime* | 一般隊員用スライムスーツ一式（伝導率85%）を装備する | Task |
+| `slime_suit` | **魔力伝導率 99%** / *99% Mana Conductivity* | 正規スライムスーツ4部位をフル装備する | Goal |
+| `posture_break` | **見切った……そこが隙だ** / *Read Like an Open Book* | ジャストガード・パリィでボスの体勢を崩す | Goal |
+| `eta_defeat` | **第七席の解析突破** / *Deconstruction Denied* | 第七席「イータ」を撃破する | Task |
+| `gamma_defeat` | **ミツゴシの暴走を鎮めて** / *Mitsugoshi Implosion* | 第三席「ガンマ」を撃破する | Task |
+| `beta_defeat` | **精密魔導狙撃の打破** / *Counter-Snipe Mastery* | 第二席「ベータ」を撃破する | Task |
+| `epsilon_defeat` | **蒼月の旋律を断ち切る** / *Silencing the Moonlight* | 第五席「イプシロン」を撃破する | Task |
+| `zeta_defeat` | **影猫の闇を見破る者** / *Catching the Phantom* | 第六席「ゼータ」を撃破する | Task |
+| `delta_defeat` | **狂乱の紅狼を制す力** / *Taming the Red Wolf* | 第四席「デルタ」を撃破する | Task |
+| `alpha_defeat` | **七陰第一席を超えし者** / *Surpassing the First Seat* | 第一席「アルファ」を撃破する | Challenge |
+| `seven_shadows_complete` | **七陰全席制覇** / *Conqueror of the Seven Shadows* | 七陰7名全員をすべて撃破する | Challenge |
+| `shadow_defeat` | **陰の頂き――さらなる深淵へ** / *The Pinnacle of Shadow* | 陰の実力者「シャドウ」を撃破する | Challenge |
+| `i_am_atomic` | **I am Atomic.** / *I am Atomic.* | 自らの手で究極奥義『I am Atomic.』系を発動・解放する | Challenge |
+
+### 1.2 レシピブック自動解放進捗（6種 / 全63レシピ網羅）
+`data/eminence_shadow/advancements/recipes/` に格納され、対応素材の入手時にバニラのレシピブックへ自動解放されます：
+- `possessed_rescue_recipes`: `魔力を込めたスライム` 入手で一般隊員スーツ4部位・正規スーツ4部位・漆黒のスライム球・転生選択の魔導書・スライムギア（計14種）を解放
+- `slime_core_recipes`: スライムボール入手で教団反応の共鳴札・正典8ボス共鳴核（計9種）を解放
+- `starter_weapons`: 鉄インゴット入手で序盤武器・道具（ミスリルの剣除く初期武器等 7種）を解放
+- `amethyst_and_kagemasu_resonators`: アメジストの欠片入手でミスリルの剣＆カゲマス・教団共鳴核18種（計19種）を解放
+- `netherite_relic_weapons`: ネザライトインゴット入手で開闢の漆黒剣・三英雄・教団幹部・ラムダの黒鞭等の上位武器（12種）を解放
+- `mitsugoshi_treats`: カカオ豆入手でミツゴシ特製チョコレート＆ブレンド珈琲（2種）を解放
+
+---
+
+## 2. `/mana` ＆ `/shadowbuild` コマンド一覧
+
+| コマンド構文 | 必要OP権限 | 機能・出力内容 |
+| :--- | :---: | :--- |
+| `/mana get` | レベル `0`（全員可） | 現在のMP / 最大MP、現在の魔力伝導率（`%`）、実効自然回復速度（`MP/s`）を表示します。 |
+| `/mana fill` | レベル `2`（OP） | 実行プレイヤーの現在MPを最大値まで即座に100%全回復します。 |
+| `/mana set <amount>` | レベル `2`（OP） | 実行プレイヤーの現在MPを指定値（`0.0 〜 MaxMP`）に設定します。 |
+| `/mana max <amount>` | レベル `2`（OP） | 実行プレイヤーの基礎最大MPを指定値（`>= 10.0`）に変更します（その上にスーツ・武器・Rankボーナスが加算されます）。 |
+| `/mana regen <rate>` | レベル `2`（OP） | 実行プレイヤーの基礎MP自然回復速度（`MP/秒`、`>= 0.0`）を変更します。 |
+| `/mana origin reset` / `/mana origin set <origin>` | レベル `2`（OP） | 選択中キャラ起源のリセット（新規魔導書再配布）または指定起源への切替・装束更新を行います。 |
+| `/shadowbuild list` | レベル `2`（OP） | 配置可能な全12種の原作建築テンプレート（アレクサンドリア・ミツゴシ・学園・武心祭・紅の塔・白の塔・黒の塔・聖域・オリアナ宮殿・教団地下・運河屋敷・カゲノー邸）を一覧表示します。 |
+| `/shadowbuild place <name> [<rot> <mode> <npcs>]` | レベル `2`（OP） | 指定建築物を設置（回転 `auto/none/cw_90/180/ccw_90`、基準 `front/center/corner`、NPC有無）。直前の建築は `/shadowbuild undo` で復元可能。 |
+
+---
+
+## 3. コンフィグ設定（`config/eminence_shadow-common.toml` 全21項目）
+
+| 設定キー | 型 | デフォルト値 | 許容範囲 | 詳細説明 |
+| :--- | :---: | :---: | :---: | :--- |
+| `blastRadius` | Int | `100` | `8 〜 100` | 通常『I am Atomic.』の爆発・消滅半径（ブロック数）。*All-Range Atomic* はこの値の125%（最大 `125`、ハードキャップ `127`）になります。 |
+| `expandSpeed` | Double | `1.0` | `0.1 〜 4.0` | 『I am Atomic.』の球体ドームが1 tickあたりに膨張するブロック数（`1.0` = 1 tickに1層ずつ消去）。 |
+| `blastDamage` | Double | **`1000.0`** | `0.0 〜 1000000.0` | 基準アトミックダメージ倍率の基準値（`config / 1000.0` 倍が Normal=`1,000` / All-Range=`1,500` / Catastrophe=`1,250` / Archetype=`750` に掛かる。デフォルト **`1000.0`** で 1.0倍）。天頂形態のダメージは設定値によらず0です。 |
+| `destroyBlocks` | Boolean | `true` | `true / false` | 『I am Atomic.』でブロックを消去するかどうか（`false` で全形態非破壊。ゲームルール `mobGriefing` が `false` の場合も破壊されません）。 |
+| `blocksPerTick` | Int | `40000` | `100 〜 500000` | クレーター生成時に **1 tickあたりに消去する最大ブロック数**。 |
+| `cooldownTicks` | Int | `600` | `0 〜 72000` | 『I am Atomic.』発動後のクールダウン時間（`600 ticks = 30.0秒`。実効下限 `40 ticks`）。 |
+| `casterImmune` | Boolean | `true` | `true / false` | 術者自身が自分の放った『I am Atomic.』のダメージを受けないかどうか。 |
+| `fastCraterMode` | Boolean | `true` | `true / false` | `true` 時はブロック消去時にドロップ生成を抑制（`UPDATE_SUPPRESS_DROPS`）しMSPT負荷を抑えます。 |
+| `crossModNonPlayerScale` | Double | `3.0` | `1.0 〜 20.0` | シャドウ、七陰、スライムドローンが **非プレイヤー（他MODボス等）** を攻撃する際のダメージ倍率。 |
+| `bossPowerMultiplier` | Double | `1.0` | `0.5 〜 10.0` | 敵対時の全ボスの最大HPおよび攻撃力に掛かるグローバル倍率。 |
+| `bossSingleHitDamageCapRatio` | Double | `0.20` | `0.0 〜 1.0` | 『I am Atomic.』以外の単発攻撃のボス最大HP割合上限（`0.20 = 20%`、体勢崩し時1.4倍、`0.0` で解除）。 |
+| `challengeModdedBosses` | Boolean | `true` | `true / false` | 敵対ボスが周囲の他MODボス・強敵へ自ら挑むかどうか。 |
+| `clientAuraDensity` | Double | `1.0` | `0.0 〜 2.0` | クライアント側常時オーラパーティクル密度倍率。 |
+| `maxConcurrentAtomics` | Int | `0` | `0 〜 16` | 同時発動可能な『I am Atomic.』の上限数（`0` = 無制限、マルチでは `1〜2` 推奨）。 |
+| `simpleWeaponSkillsOnly` | Boolean | `false` | `true / false` | `true` 時は多スキル武器を「通常3技＋奥義1技（計4枠）」へ簡略化。 |
+| `possessedNaturalSpawn` | Boolean | `true` | `true / false` | 悪魔憑き（無害な肉塊）がオーバーワールドの暗所やバニラ村の教会に自然出現するかどうか。 |
+| `superSlimeBounceMultiplier` | Double | `2.2` | `1.0 〜 4.0` | スーパースライムブロックの上方バウンス速度倍率。 |
+| `disabledSkills` | List | `[]` | 文字列リスト | 無効化するスキルIDまたは翻訳キーのブラックリスト（例: `"all_range"`）。 |
+| `spawnBuildingNpcs` | Boolean | `true` | `true / false` | `/shadowbuild` で建築物設置時に専用NPCを自動配置するかどうか。 |
+| `starterOriginSelector` | Boolean | `true` | `true / false` | 初回ワールド参加時に『転生選択の魔導書』を自動配布するかどうか。 |
+| `commonEnemiesNaturalSpawn` | Boolean | `true` | `true / false` | 山賊・山賊弓兵・教団員がオーバーワールドへ自然湧きするかどうか。 |
+
+---
+
+## 4. `v1.0.6` マルチプレイ最適化＆技術アーキテクチャ
+
+1. **非同期スライス事前計算＆ロックフリー高速パス（`SphereDestroyer` & `DirectionalDestroyer`）**:
+   - 詠唱開始時に `CompletableFuture` バックグラウンドスレッドで座標オフセット配列を事前計算・キャッシュし、消去実行時は空気セクション（`LevelChunkSection`）を即スキップしてTPS低下を防止します。
+   - `v1.0.6` ではクレーター完了後の `volatile` ロックフリー高速パス（`allDone` / `finished`）を導入し、余波フェーズ中のサーバースレッドにおける `synchronized` ロック競合をゼロにしました。
+2. **100%描画精度維持の三角関数LUT＆ゼロアロケーション3D物理演算（`v1.0.6`）**:
+   - `AtomicBlastRenderer`: `32×48` 単位球頂点テーブル、`16×40` 測地線ドーム子午線リブテーブル、`48` 分割リングテーブル、`16` パイロン座標を静的LUT化し、フレームあたり約10,000回以上の `Math.sin` / `Math.cos` 呼び出しを削減。
+   - `ShadowCoatModel` (`PanelRippleScratch`) & `YukimeAttireModel` (`KitsuneTailScratch`): 3段×9パネルのコート裾および36パーツ（9尾×4関節）の九尾アニメーション計算を再利用スクラッチ構造体で処理し、フレームごとのヒープ割り当てとGCスパイクを完全排除。
+3. **マルチプレイS2Cバッチパケット通信（`ParticleFxPayload` & `SyncEntityMarksPayload`）**:
+   - 円環・爆風・レーザーラインを数十バイトの軽量ペイロードへ集約してクライアント展開し、7大戦闘刻印も `int` ビットマスクへパッキングして変化時のみ同期します。
+4. **プロシージャル合成音響＆著作権クリーン設計**:
+   - 抽出音声を一切含まず、バニラ効果音のピッチ・位相制御による波形合成のみで構成されています。
+
+---
+
+[⬅ 前章：07. 全63種 クラフトレシピ一覧](07-Crafting-Recipes.md) ｜ [🏠 日本語 Wiki ホーム](Home.md) ｜ [🇺🇸 Read in English](08-Commands-Config-and-Advancements-EN.md)
